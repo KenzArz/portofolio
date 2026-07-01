@@ -197,9 +197,11 @@ const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.12 } },
 };
+const EASE_CURVE: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
+
 const itemVariants = {
   hidden:   { opacity: 0, y: 24 },
-  visible:  { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } },
+  visible:  { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_CURVE } },
 };
 
 // ─── Hero ──────────────────────────────────────────────────────────────────────
@@ -341,7 +343,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.8, delay: 1.2, ease: EASE_CURVE }}
           className="hidden lg:block"
         >
           <div className="w-80 bg-[#112240] rounded-lg border border-mint-border overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]">

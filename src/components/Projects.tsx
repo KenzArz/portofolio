@@ -83,7 +83,7 @@ function TiltCard({ project, inView, index }: { project: typeof projects[0]; inV
       ref={cardRef}
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: 0.1 + index * 0.12, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: 0.6, delay: 0.1 + index * 0.12, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d', perspective: 1000 }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
